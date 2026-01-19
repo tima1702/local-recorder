@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 16px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #2a2a2a;
+  -webkit-app-region: drag;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  -webkit-app-region: no-drag;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.settingsButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #888;
+  transition: all 0.2s ease;
+  -webkit-app-region: no-drag;
+}
+
+.settingsButton:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.settingsButton.active {
+  color: #e53935;
+}

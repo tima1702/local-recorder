@@ -1,0 +1,1 @@
+export { DiarizationModelManager } from './DiarizationModelManager';

@@ -1,0 +1,681 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+.header {
+  padding: 16px 24px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 8px 12px;
+  margin: -8px -12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.backButton:hover {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.loading,
+.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #888;
+  font-size: 16px;
+}
+
+.error {
+  color: #f44336;
+}
+
+.recordingContent {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.recordingInfo {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 8px;
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 14px;
+}
+
+.separator {
+  color: #444;
+}
+
+.playerWrapper {
+  margin-bottom: 32px;
+}
+
+/* Transcript Section */
+.transcriptSection {
+  padding-top: 24px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.transcriptError {
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  color: #f44336;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+/* Transcribing state */
+.transcribing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 48px 24px;
+}
+
+.transcribingHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.spinIcon {
+  animation: spin 1s linear infinite;
+  color: #2196f3;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progressBar {
+  width: 100%;
+  max-width: 300px;
+  height: 8px;
+  background: #2a2a2a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #2196f3;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Transcript toolbar - always visible */
+.transcriptToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0;
+}
+
+.toolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Transcript display */
+.transcript {
+  /* container */
+}
+
+.copyButton,
+.retranscribeButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.copyButton {
+  background: #2a2a2a;
+  border: none;
+  color: #888;
+}
+
+.copyButton:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.retranscribeButton {
+  background: transparent;
+  border: 1px solid #444;
+  color: #888;
+}
+
+.retranscribeButton:hover {
+  border-color: #666;
+  color: #fff;
+}
+
+/* Segments */
+.segments {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 400px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.segment {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.segment:hover {
+  background: #2a2a2a;
+}
+
+.segment.active {
+  background: rgba(33, 150, 243, 0.15);
+}
+
+.segment.active .timecode {
+  color: #2196f3;
+}
+
+.segment.active .segmentText {
+  color: #fff;
+}
+
+.timecode {
+  flex-shrink: 0;
+  font-size: 13px;
+  font-family: monospace;
+  color: #666;
+  min-width: 50px;
+}
+
+.segmentText {
+  font-size: 14px;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+/* Speaker labels */
+.speakerLabel {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 10px;
+  width: fit-content;
+  margin-bottom: 4px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.speakerLabel:hover {
+  filter: brightness(1.2);
+  transform: scale(1.02);
+}
+
+/* Speaker colors */
+.speakerLabel[data-speaker="Speaker 1"] {
+  background: rgba(33, 150, 243, 0.2);
+  color: #64b5f6;
+}
+
+.speakerLabel[data-speaker="Speaker 2"] {
+  background: rgba(76, 175, 80, 0.2);
+  color: #81c784;
+}
+
+.speakerLabel[data-speaker="Speaker 3"] {
+  background: rgba(255, 152, 0, 0.2);
+  color: #ffb74d;
+}
+
+.speakerLabel[data-speaker="Speaker 4"] {
+  background: rgba(156, 39, 176, 0.2);
+  color: #ce93d8;
+}
+
+.speakerLabel[data-speaker="Speaker 5"] {
+  background: rgba(244, 67, 54, 0.2);
+  color: #e57373;
+}
+
+.speakerLabel[data-speaker="Unknown"] {
+  background: rgba(158, 158, 158, 0.2);
+  color: #9e9e9e;
+}
+
+.segmentContent {
+  display: flex;
+  gap: 12px;
+}
+
+/* No transcript state */
+.noTranscript {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  color: #666;
+  text-align: center;
+}
+
+.noTranscript p {
+  font-size: 14px;
+  margin: 0;
+}
+
+.noTranscript svg {
+  opacity: 0.5;
+}
+
+.loadingModels {
+  color: #888;
+  font-size: 14px;
+}
+
+.noModels {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.noModels p {
+  color: #888;
+}
+
+.settingsButton {
+  padding: 10px 20px;
+  background: #2a2a2a;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.settingsButton:hover {
+  background: #3a3a3a;
+}
+
+/* Transcribe form */
+.transcribeForm {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modelSelect {
+  padding: 10px 14px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  min-width: 120px;
+}
+
+.modelSelect:focus {
+  outline: none;
+  border-color: #2196f3;
+}
+
+.transcribeButton {
+  padding: 10px 20px;
+  background: #0066ff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.transcribeButton:hover:not(:disabled) {
+  background: #0052cc;
+}
+
+.transcribeButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Model select overlay (for retranscribe) */
+.modelSelectOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modelSelectCard {
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 300px;
+}
+
+.modelSelectCard h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.modelSelectCard .modelSelect {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.modelSelectActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.cancelButton {
+  padding: 10px 16px;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cancelButton:hover {
+  border-color: #666;
+  color: #fff;
+}
+
+.startButton {
+  padding: 10px 16px;
+  background: #0066ff;
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.startButton:hover {
+  background: #0052cc;
+}
+
+/* Main layout with side panel */
+.mainLayout {
+  display: flex;
+  height: 100%;
+  gap: 0;
+}
+
+.mainLayout .recordingContent {
+  flex: 1;
+  max-width: none;
+  margin: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: 24px;
+}
+
+/* Summary button */
+.summaryButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(156, 39, 176, 0.1);
+  border: 1px solid rgba(156, 39, 176, 0.3);
+  border-radius: 6px;
+  color: #ce93d8;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.summaryButton:hover {
+  background: rgba(156, 39, 176, 0.2);
+  border-color: rgba(156, 39, 176, 0.5);
+}
+
+.summaryButton.active {
+  background: rgba(156, 39, 176, 0.3);
+  border-color: #9c27b0;
+  color: #e1bee7;
+}
+
+.summaryButton.disabled,
+.summaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.summaryButton.disabled:hover,
+.summaryButton:disabled:hover {
+  background: rgba(156, 39, 176, 0.1);
+  border-color: rgba(156, 39, 176, 0.3);
+}
+
+/* Identify speakers button */
+.identifySpeakersButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(33, 150, 243, 0.1);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  border-radius: 6px;
+  color: #64b5f6;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.identifySpeakersButton:hover:not(:disabled) {
+  background: rgba(33, 150, 243, 0.2);
+  border-color: rgba(33, 150, 243, 0.5);
+}
+
+.identifySpeakersButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Speaker rename modal */
+.speakerRenameOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.speakerRenameCard {
+  background: #1e1e1e;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 24px;
+  min-width: 300px;
+}
+
+.speakerRenameCard h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.speakerRenameOriginal {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #888;
+}
+
+.speakerRenameOriginal strong {
+  color: #fff;
+}
+
+.speakerRenameInput {
+  width: 100%;
+  padding: 10px 14px;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.speakerRenameInput:focus {
+  outline: none;
+  border-color: #2196f3;
+}
+
+.speakerRenameActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* Time metrics */
+.timeMetrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.timeMetric {
+  font-size: 12px;
+  color: #666;
+  background: #1e1e1e;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metricEngine {
+  font-size: 10px;
+  font-weight: 500;
+  color: #888;
+  background: #2a2a2a;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.realtimeFactor {
+  font-weight: 600;
+  color: #4caf50;
+}
+
+/* Progress info with elapsed/remaining time */
+.progressInfo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.elapsedTime,
+.remainingTime {
+  font-size: 13px;
+  color: #666;
+}
+
+.elapsedTime {
+  color: #888;
+}
+
+.remainingTime {
+  color: #64b5f6;
+}

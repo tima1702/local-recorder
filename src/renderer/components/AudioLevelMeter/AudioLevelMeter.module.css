@@ -1,0 +1,18 @@
+.container {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.track {
+  height: 6px;
+  background: var(--color-surface-secondary, #2a2a2a);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #4ade80 0%, #22c55e 50%, #ef4444 100%);
+  border-radius: 3px;
+  transition: width 0.05s ease-out;
+}

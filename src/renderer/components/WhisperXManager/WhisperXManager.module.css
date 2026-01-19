@@ -1,0 +1,309 @@
+.container {
+  padding: 16px 0;
+}
+
+.title {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.description {
+  margin: 0 0 16px 0;
+  font-size: 13px;
+  color: #888;
+  line-height: 1.5;
+}
+
+.loading {
+  color: #888;
+  font-size: 14px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.error {
+  background: rgba(229, 57, 53, 0.1);
+  border: 1px solid rgba(229, 57, 53, 0.3);
+  color: #e53935;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.warning {
+  background: rgba(255, 152, 0, 0.1);
+  border: 1px solid rgba(255, 152, 0, 0.3);
+  color: #ff9800;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.code {
+  display: block;
+  margin-top: 8px;
+  background: #1a1a1a;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #4caf50;
+}
+
+/* Status section */
+.statusSection {
+  background: #232323;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.statusRow:not(:last-child) {
+  border-bottom: 1px solid #333;
+}
+
+.statusLabel {
+  font-size: 13px;
+  color: #888;
+  min-width: 100px;
+}
+
+.statusOk {
+  font-size: 13px;
+  color: #4caf50;
+}
+
+.statusError {
+  font-size: 13px;
+  color: #ff9800;
+}
+
+.statusInfo {
+  font-size: 13px;
+  color: #fff;
+}
+
+/* Install section */
+.installSection {
+  margin-bottom: 16px;
+}
+
+.installingContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 8px;
+  background: #3a3a3a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #4caf50;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  font-size: 13px;
+  color: #888;
+  min-width: 120px;
+}
+
+.installButton {
+  width: 100%;
+  padding: 12px 16px;
+  background: #0066ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.installButton:hover {
+  background: #0052cc;
+}
+
+/* Settings section */
+.settingsSection {
+  background: #232323;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.settingsTitle {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.settingRow {
+  margin-bottom: 12px;
+}
+
+.settingLabel {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.settingHint {
+  color: #666;
+  font-weight: normal;
+  margin-left: 6px;
+}
+
+.tokenInput {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px 12px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 13px;
+  font-family: monospace;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #0066ff;
+}
+
+.input::placeholder {
+  color: #555;
+}
+
+.toggleButton {
+  padding: 10px 14px;
+  background: #3a3a3a;
+  border: none;
+  border-radius: 6px;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggleButton:hover {
+  background: #4a4a4a;
+  color: #fff;
+}
+
+.tokenLinks {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.tokenLinks a {
+  color: #0066ff;
+  text-decoration: none;
+}
+
+.tokenLinks a:hover {
+  text-decoration: underline;
+}
+
+.linkSeparator {
+  color: #444;
+  margin: 0 8px;
+}
+
+.tokenWarning {
+  background: rgba(255, 152, 0, 0.1);
+  border: 1px solid rgba(255, 152, 0, 0.2);
+  color: #ff9800;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* Models section */
+.modelsSection {
+  background: #232323;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.modelsTitle {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.modelsNote {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.modelsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modelItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  background: #1a1a1a;
+  border-radius: 6px;
+}
+
+.modelName {
+  flex: 1;
+  font-size: 13px;
+  color: #fff;
+}
+
+.modelSize {
+  font-size: 12px;
+  color: #666;
+}
+
+.modelDownloaded {
+  font-size: 11px;
+  color: #4caf50;
+  background: rgba(76, 175, 80, 0.1);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.modelPending {
+  font-size: 11px;
+  color: #666;
+  background: #2a2a2a;
+  padding: 2px 8px;
+  border-radius: 10px;
+}

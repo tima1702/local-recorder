@@ -1,0 +1,124 @@
+.container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.leftPanel {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  border-right: 1px solid #2a2a2a;
+}
+
+.recorderSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.buttonRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.rightPanel {
+  flex: 1;
+  background: #1e1e1e;
+  overflow: hidden;
+}
+
+.microphoneIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+  color: #888;
+  font-size: 12px;
+  max-width: 200px;
+}
+
+.microphoneName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Setup banner */
+.setupBanner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px;
+  padding: 12px 14px;
+  background: rgba(33, 150, 243, 0.1);
+  border: 1px solid rgba(33, 150, 243, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: #2196f3;
+}
+
+.setupBanner:hover {
+  background: rgba(33, 150, 243, 0.15);
+  border-color: rgba(33, 150, 243, 0.5);
+}
+
+.setupBannerText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.setupBannerTitle {
+  font-size: 13px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.setupBannerHint {
+  font-size: 11px;
+  color: #888;
+}
+
+.setupBannerArrow {
+  color: #888;
+}
+
+/* Import progress */
+.importProgress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 180px;
+}
+
+.importProgressText {
+  font-size: 12px;
+  color: #888;
+}
+
+.importProgressBar {
+  width: 100%;
+  height: 4px;
+  background: #2a2a2a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.importProgressFill {
+  height: 100%;
+  background: #7c4dff;
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
