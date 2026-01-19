@@ -1,7 +1,9 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import type { Recording } from '../../shared/types';
+import { useAudioMixer } from './useAudioMixer';
 
 const STORAGE_KEY = 'selectedMicrophoneId';
+const SYSTEM_AUDIO_STORAGE_KEY = 'systemAudioEnabled';
 
 interface UseAudioRecorderResult {
   startRecording: () => Promise<void>;
@@ -10,6 +12,8 @@ interface UseAudioRecorderResult {
   duration: number;
   audioLevel: number;
   error: Error | null;
+  systemAudioEnabled: boolean;
+  isSystemAudioActive: boolean;
 }
 
 export function useAudioRecorder(): UseAudioRecorderResult {
@@ -17,9 +21,15 @@ export function useAudioRecorder(): UseAudioRecorderResult {
   const [duration, setDuration] = useState(0);
   const [audioLevel, setAudioLevel] = useState(0);
   const [error, setError] = useState<Error | null>(null);
+  const [isSystemAudioActive, setIsSystemAudioActive] = useState(false);
+
+  const { mixStreams } = useAudioMixer();
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const micStreamRef = useRef<MediaStream | null>(null);
+  const systemStreamRef = useRef<MediaStream | null>(null);
+  const mixerCleanupRef = useRef<(() => void) | null>(null);
   const audioContextRef = useRef<AudioContext | null>(null);
   const analyserRef = useRef<AnalyserNode | null>(null);
   const animationFrameRef = useRef<number | null>(null);
@@ -28,9 +38,13 @@ export function useAudioRecorder(): UseAudioRecorderResult {
   const stopRejectRef = useRef<((error: Error) => void) | null>(null);
   const isRecordingRef = useRef(false);
 
+  // Check if system audio is enabled in settings
+  const systemAudioEnabled = localStorage.getItem(SYSTEM_AUDIO_STORAGE_KEY) === 'true';
+
   // Cleanup function
   const cleanup = useCallback(() => {
     isRecordingRef.current = false;
+    setIsSystemAudioActive(false);
 
     if (animationFrameRef.current) {
       cancelAnimationFrame(animationFrameRef.current);
@@ -45,6 +59,24 @@ export function useAudioRecorder(): UseAudioRecorderResult {
     if (audioContextRef.current) {
       audioContextRef.current.close();
       audioContextRef.current = null;
+    }
+
+    // Cleanup mixer
+    if (mixerCleanupRef.current) {
+      mixerCleanupRef.current();
+      mixerCleanupRef.current = null;
+    }
+
+    // Cleanup microphone stream
+    if (micStreamRef.current) {
+      micStreamRef.current.getTracks().forEach((track) => track.stop());
+      micStreamRef.current = null;
+    }
+
+    // Cleanup system audio stream
+    if (systemStreamRef.current) {
+      systemStreamRef.current.getTracks().forEach((track) => track.stop());
+      systemStreamRef.current = null;
     }
 
     if (streamRef.current) {
@@ -81,33 +113,90 @@ export function useAudioRecorder(): UseAudioRecorderResult {
       setError(null);
       setDuration(0);
       setAudioLevel(0);
+      setIsSystemAudioActive(false);
 
       // Get selected device from localStorage
       const selectedDeviceId = localStorage.getItem(STORAGE_KEY);
+      const isSystemAudioEnabled = localStorage.getItem(SYSTEM_AUDIO_STORAGE_KEY) === 'true';
 
       // Request microphone access with selected device (use ideal, not exact)
       const audioConstraints: MediaTrackConstraints = selectedDeviceId
         ? { deviceId: { ideal: selectedDeviceId } }
         : {};
 
-      const stream = await navigator.mediaDevices.getUserMedia({
+      const micStream = await navigator.mediaDevices.getUserMedia({
         audio: Object.keys(audioConstraints).length > 0 ? audioConstraints : true
       });
-      streamRef.current = stream;
+      micStreamRef.current = micStream;
 
-      // Setup AudioContext for level monitoring
+      // Try to get system audio if enabled
+      let recordingStream = micStream;
+      let systemAudioObtained = false;
+
+      if (isSystemAudioEnabled) {
+        try {
+          // Request display media with audio for system sound capture
+          // video: true is required by the API, but we only use the audio track
+          const displayStream = await navigator.mediaDevices.getDisplayMedia({
+            video: true,
+            audio: true,
+          });
+
+          // Check if we got an audio track
+          const audioTracks = displayStream.getAudioTracks();
+          console.log('[SystemAudio] Display stream audio tracks:', audioTracks.length);
+          audioTracks.forEach((track, i) => {
+            console.log(`[SystemAudio] Track ${i}:`, {
+              label: track.label,
+              enabled: track.enabled,
+              muted: track.muted,
+              readyState: track.readyState,
+            });
+          });
+
+          if (audioTracks.length > 0) {
+            systemStreamRef.current = displayStream;
+
+            // Stop the video track - we don't need it
+            displayStream.getVideoTracks().forEach((track) => track.stop());
+
+            // Create a new stream with only the audio track
+            const systemAudioStream = new MediaStream(audioTracks);
+
+            // Mix the microphone and system audio streams
+            const { stream: mixedStream, cleanup: mixerCleanup } = mixStreams(micStream, systemAudioStream);
+            mixerCleanupRef.current = mixerCleanup;
+            recordingStream = mixedStream;
+            systemAudioObtained = true;
+            setIsSystemAudioActive(true);
+            console.log('[SystemAudio] Mixed stream tracks:', mixedStream.getAudioTracks().length);
+            console.log('[SystemAudio] System audio capture enabled successfully');
+          } else {
+            // No audio track available - stop the display stream and continue with mic only
+            displayStream.getTracks().forEach((track) => track.stop());
+            console.warn('System audio not available in display stream, recording mic only');
+          }
+        } catch (displayError) {
+          // User cancelled or permission denied - continue with mic only
+          console.warn('System audio capture failed, recording mic only:', displayError);
+        }
+      }
+
+      streamRef.current = recordingStream;
+
+      // Setup AudioContext for level monitoring (monitor mic stream for consistent levels)
       const audioContext = new AudioContext();
       audioContextRef.current = audioContext;
 
-      const source = audioContext.createMediaStreamSource(stream);
+      const source = audioContext.createMediaStreamSource(micStream);
       const analyser = audioContext.createAnalyser();
       analyser.fftSize = 256;
       source.connect(analyser);
       analyserRef.current = analyser;
 
-      // Create MediaRecorder
+      // Create MediaRecorder with the recording stream (mixed or mic only)
       const mimeType = 'audio/webm;codecs=opus';
-      const mediaRecorder = new MediaRecorder(stream, { mimeType });
+      const mediaRecorder = new MediaRecorder(recordingStream, { mimeType });
       mediaRecorderRef.current = mediaRecorder;
 
       // Handle data chunks
@@ -198,5 +287,7 @@ export function useAudioRecorder(): UseAudioRecorderResult {
     duration,
     audioLevel,
     error,
+    systemAudioEnabled,
+    isSystemAudioActive,
   };
 }

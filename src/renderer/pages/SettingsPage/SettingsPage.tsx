@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAudioDevices } from '../../hooks';
 import { ModelManager, LLMModelManager, DiarizationModelManager, WhisperXManager } from '../../components';
@@ -6,9 +6,12 @@ import styles from './SettingsPage.module.css';
 
 type SettingsTab = 'audio' | 'transcription' | 'summarization';
 
+const SYSTEM_AUDIO_STORAGE_KEY = 'systemAudioEnabled';
+
 export function SettingsPage() {
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<SettingsTab>('transcription');
+  const [systemAudioEnabled, setSystemAudioEnabled] = useState(false);
   const {
     devices,
     selectedDeviceId,
@@ -18,8 +21,20 @@ export function SettingsPage() {
     error,
   } = useAudioDevices();
 
+  // Load system audio setting from localStorage
+  useEffect(() => {
+    const stored = localStorage.getItem(SYSTEM_AUDIO_STORAGE_KEY);
+    setSystemAudioEnabled(stored === 'true');
+  }, []);
+
   const handleDeviceChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedDeviceId(event.target.value);
+  };
+
+  const handleSystemAudioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const enabled = event.target.checked;
+    setSystemAudioEnabled(enabled);
+    localStorage.setItem(SYSTEM_AUDIO_STORAGE_KEY, enabled ? 'true' : 'false');
   };
 
   return (
@@ -110,6 +125,30 @@ export function SettingsPage() {
             <p className={styles.hint}>
               Выберите микрофон для записи. При первом использовании браузер запросит разрешение на доступ.
             </p>
+
+            <div className={styles.settingsDivider} />
+
+            <div className={styles.sectionHeader}>
+              <h2 className={styles.sectionTitle}>Системный звук</h2>
+            </div>
+
+            <label className={styles.checkboxRow}>
+              <div className={styles.checkbox}>
+                <input
+                  type="checkbox"
+                  checked={systemAudioEnabled}
+                  onChange={handleSystemAudioChange}
+                />
+                <span className={styles.checkmark} />
+              </div>
+              <div className={styles.checkboxContent}>
+                <p className={styles.checkboxLabel}>Записывать системный звук</p>
+                <p className={styles.checkboxDescription}>
+                  При записи будет автоматически захвачен звук из других приложений.
+                  Требуется macOS 13+ и разрешение &quot;Запись экрана&quot;.
+                </p>
+              </div>
+            </label>
           </div>
         )}
 

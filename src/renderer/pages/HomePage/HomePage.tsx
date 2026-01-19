@@ -26,6 +26,8 @@ export function HomePage() {
     duration,
     audioLevel,
     error,
+    systemAudioEnabled,
+    isSystemAudioActive,
   } = useAudioRecorder();
 
   const { selectedDevice, devices } = useAudioDevices();
@@ -191,12 +193,22 @@ export function HomePage() {
               </div>
             )}
             <AudioLevelMeter level={audioLevel} visible={isRecording} />
-            <div className={styles.microphoneIndicator}>
-              <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
-                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
-                <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
-              </svg>
-              <span className={styles.microphoneName}>{microphoneName}</span>
+            <div className={styles.audioIndicators}>
+              <div className={styles.microphoneIndicator}>
+                <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
+                </svg>
+                <span className={styles.microphoneName}>{microphoneName}</span>
+              </div>
+              {systemAudioEnabled && (
+                <div className={`${styles.systemAudioIndicator} ${isRecording && isSystemAudioActive ? styles.active : isRecording ? '' : styles.pending}`}>
+                  <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12">
+                    <path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9 8h2v8H9zm4 2h2v6h-2z" />
+                  </svg>
+                  <span>+ Системный звук</span>
+                </div>
+              )}
             </div>
           </div>
           <StatusBar status={status} error={error?.message} />
